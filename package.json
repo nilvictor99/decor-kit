@@ -1,0 +1,86 @@
+{
+  "name": "decor-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kit reutilizable de decoraciones SVG line-art para landing pages y interfaces web.",
+  "keywords": [
+    "svg",
+    "decorations",
+    "line-art",
+    "landing-page",
+    "design-system"
+  ],
+  "homepage": "https://github.com/nilvictor99/decor-kit#readme",
+  "bugs": {
+    "url": "https://github.com/nilvictor99/decor-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nilvictor99/decor-kit.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Victor",
+    "url": "https://github.com/nilvictor99"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./react": {
+      "types": "./react/Decor.d.ts",
+      "import": "./react/Decor.js"
+    },
+    "./react/Decor.jsx": "./react/Decor.jsx",
+    "./tokens.css": "./tokens.css",
+    "./svg/*": "./svg/*",
+    "./preview.html": "./preview.html",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "tokens.css",
+    "react",
+    "svg",
+    "scripts",
+    "preview.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "types": "./index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "check:assets": "node --test test/assets.test.js",
+    "sync": "node scripts/sync-assets.mjs",
+    "check:sync": "node scripts/sync-assets.mjs --check",
+    "check": "npm run lint && npm run check:sync && npm run typecheck && npm test && npm pack --dry-run",
+    "generate": "node scripts/generate.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "typescript": "^7.0.2"
+  }
+}

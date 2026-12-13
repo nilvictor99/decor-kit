@@ -1,0 +1,88 @@
+:root {
+  --decor-color: currentColor;
+  --decor-opacity: 0.18;
+  --decor-opacity-accent: 0.45;
+  --decor-stroke: 1.2;
+  --decor-size-sm: clamp(72px, 9vw, 130px);
+  --decor-size-md: clamp(110px, 14vw, 220px);
+  --decor-size-lg: clamp(160px, 22vw, 340px);
+  --decor-offset-inline: -1.25rem;
+  --decor-offset-inline-mobile: -1.75rem;
+}
+
+.decor {
+  position: absolute;
+  display: block;
+  inline-size: var(--decor-size-md);
+  block-size: auto;
+  flex-shrink: 0;
+  color: var(--decor-color);
+  opacity: var(--decor-opacity);
+  stroke-width: var(--decor-stroke-width, var(--decor-stroke));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.decor--sm {
+  inline-size: var(--decor-size-sm);
+}
+
+.decor--md {
+  inline-size: var(--decor-size-md);
+}
+
+.decor--lg {
+  inline-size: var(--decor-size-lg);
+}
+
+.decor--left {
+  inset-inline-start: var(--decor-offset-inline);
+}
+
+.decor--right {
+  inset-inline-end: var(--decor-offset-inline);
+  scale: -1 1;
+}
+
+.decor--top {
+  inset-block-start: 1.5rem;
+}
+
+.decor--bottom {
+  inset-block-end: -0.5rem;
+}
+
+.decor--center {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+}
+
+.decor--accent {
+  opacity: var(--decor-opacity-accent);
+}
+
+.section--decor {
+  position: relative;
+  overflow: clip;
+}
+
+.section--decor > .container,
+.section--decor > .content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .decor {
+    opacity: 0.12;
+  }
+
+  .decor--left {
+    inset-inline-start: var(--decor-offset-inline-mobile);
+  }
+
+  .decor--right {
+    inset-inline-end: var(--decor-offset-inline-mobile);
+  }
+}

@@ -1,0 +1,42 @@
+name: Reportar un error
+description: Informa de un comportamiento incorrecto o un problema reproducible.
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar el problema. No incluyas secretos ni datos personales.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción
+      description: Explica qué ocurrió y qué esperabas.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Ejecuta ...
+        2. Abre ...
+        3. Observa ...
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Entorno
+      description: Node.js, navegador, sistema operativo y versión de decor-kit.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errores o logs
+      render: shell
